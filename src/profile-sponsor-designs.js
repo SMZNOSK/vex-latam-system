@@ -65,7 +65,7 @@ function ospuze(data, width) {
 .op-vex-mark img{position:absolute;width:70px;height:70px;left:-16px;top:-17px;mix-blend-mode:screen}
 .op-top b{font:20px/1 FinalsDisplay,Arial,sans-serif;letter-spacing:.4px;white-space:nowrap}
 .op-finals{display:flex;align-items:center;gap:6px}.op-finals img{width:30px;height:30px}.op-finals b{font-size:17px;line-height:.9}
-.op-kicker{display:flex;align-items:center;gap:9px;font:700 11px/1.2 FinalsBody,Arial,sans-serif;letter-spacing:2.4px;color:${gold}}
+.op-kicker{display:flex;align-items:center;gap:9px;font:700 11px/1.2 Round,FinalsBody,Arial,sans-serif;letter-spacing:2.4px;color:${gold}}
 .op-kicker i{width:12px;height:12px;border-radius:50%;background:${gold};flex:none}
 .op-id{margin:0 0 20px}
 .op-id h1{margin:6px 0 0;font:700 clamp(40px,12.5cqi,92px)/.92 Round,FinalsDisplay,Arial,sans-serif;letter-spacing:-1.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding-bottom:4px}
@@ -86,7 +86,7 @@ function ospuze(data, width) {
 .op-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 22px;border-top:1px solid #ffffff2b;border-bottom:1px solid #ffffff2b}
 .op-stats>div{padding:11px 12px 10px;min-width:0}.op-stats>div+div{border-left:1px solid #ffffff2b}
 .op-stats dt{font:700 10px/1.2 FinalsBody,Arial,sans-serif;letter-spacing:1.6px;color:${gold}}
-.op-stats dd{margin:5px 0 0;font:24px/1.05 FinalsDisplay,Arial,sans-serif;color:#f1eee6;overflow-wrap:anywhere}
+.op-stats dd{margin:5px 0 0;font:700 23px/1.05 Round,FinalsDisplay,Arial,sans-serif;color:#f1eee6;overflow-wrap:anywhere}
 .op-hero:not(.has-portrait) .op-stats{grid-template-columns:1fr;margin:0;border:0}
 .op-hero:not(.has-portrait) .op-stats>div{padding:12px 0 12px 16px;border-left:3px solid ${gold}}.op-hero:not(.has-portrait) .op-stats>div+div{margin-top:10px}
 .op-hero:not(.has-portrait) .op-stats dd{font-size:clamp(24px,5cqi,34px)}
