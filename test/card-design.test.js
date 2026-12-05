@@ -37,5 +37,7 @@ test('OSPUZE tiene ficha de perfil propia con carga RS; los demás patrocinadore
   assert.ok(template('profile', { ...profile, sponsorId: 'ospuze', peakScore: 34120 }).includes('EN TU RÉCORD'));
   assert.ok(!template('profile', { ...profile, sponsorId: 'ospuze', score: null }).includes('class="rs-charge"'));
   const volpe = template('profile', { ...profile, sponsorId: 'volpe' });
+  assert.ok(ospuze.includes('<aside class="portrait-empty" aria-hidden="true"><span>JU</span></aside>'));
+  assert.ok(template('profile', { ...profile, sponsorId: 'ospuze', embarkId: '<b>#1' }).includes('<span>B</span>'));
   assert.ok(!volpe.includes('.profile-card.theme-ospuze')); assert.ok(volpe.includes('.profile-card .rs-charge{display:none}'));
 });

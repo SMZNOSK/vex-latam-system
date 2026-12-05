@@ -32,7 +32,7 @@ const ring = (x, y, r, w = 3) => `radial-gradient(circle at ${x} ${y},transparen
 const ospuze = () => `
 ${font('Sport')}
 .profile-card.theme-ospuze{--accent:${ink};--ink:${ink};--can:${can};color:${ink};border:0;border-top:0;
- background:${[ring('97%', '42%', 17), ring('94%', '27%', 6, 2.5), ring('88%', '73%', 7, 2.5), ring('36%', '86%', 12)].join(',')},
+ background:${[ring('97%', '42%', 17), ring('94%', '27%', 6, 2.5), ring('88%', '73%', 7, 2.5)].join(',')},
  repeating-linear-gradient(-58deg,transparent 0 26px,#0000000d 26px 28px),${can}}
 .profile-card.theme-ospuze::before,.profile-card.theme-ospuze::after{display:none}
 .theme-ospuze header{background:${can};border-bottom:3px solid ${ink};border-radius:0}
@@ -76,7 +76,15 @@ ${font('Sport')}
 .theme-ospuze .sponsor-caption{border-left:2px solid ${can};position:relative;z-index:1}
 .theme-ospuze .sponsor-caption strong{font-family:Sport,FinalsDisplay,sans-serif;font-weight:700;font-size:30px;letter-spacing:.5px;transform:skew(-6deg);color:${can}}
 .theme-ospuze footer{color:${ink};font-weight:700}.theme-ospuze footer>span{background:${can}}
-.theme-ospuze .profile-layout:not(.has-portrait) .rs-charge{grid-column:1/-1;margin:0}
+.theme-ospuze .profile-layout:not(.has-portrait){grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);align-items:center}
+.theme-ospuze .profile-layout:not(.has-portrait) .profile-details{display:flex;padding:2px 0 0}
+.theme-ospuze .profile-layout:not(.has-portrait) .profile-heading{margin:0 0 10px}
+.theme-ospuze .profile-layout:not(.has-portrait) .rank{margin:0 0 12px;align-self:flex-start}
+.theme-ospuze .profile-layout:not(.has-portrait) .rs-metrics{margin:0 0 14px}
+.theme-ospuze .profile-layout:not(.has-portrait) .loadout{margin:0}
+.theme-ospuze .portrait-empty{display:grid;place-items:center;position:relative;z-index:0;width:100%;aspect-ratio:1;margin-left:-6%;background:${burst} center/contain no-repeat;transform:rotate(-8deg)}
+.theme-ospuze .portrait-empty span{display:grid;place-items:center;width:58%;aspect-ratio:1;border-radius:50%;background:#3a3a33;border:7px solid ${can};outline:4px solid ${ink};color:${can};font:700 clamp(44px,10cqi,76px)/1 Sport,FinalsDisplay,sans-serif;transform:rotate(8deg) skew(-6deg)}
+.theme-ospuze .portrait-empty::after{content:"";position:absolute;right:2%;bottom:6%;width:15%;aspect-ratio:1;border:3px solid ${ink};border-radius:50%}
 @container(max-width:480px){
  .theme-ospuze .portrait{margin:10px 2px 0 6px;border-width:4px;border-radius:0 0 18px 0}
  .theme-ospuze .profile-heading,.theme-ospuze .rank,.theme-ospuze .rs-metrics,.theme-ospuze .loadout{background:transparent}
@@ -88,6 +96,13 @@ ${font('Sport')}
  .theme-ospuze .rs-charge{grid-column:1/-1;margin:2px 6px 0 0}
  .theme-ospuze .loadout{padding:12px 0 0}
  .theme-ospuze .sponsor-banner::after{display:none}
+ .theme-ospuze .profile-layout:not(.has-portrait){grid-template-columns:minmax(0,.82fr) minmax(0,1fr);align-items:start}
+ .theme-ospuze .profile-layout:not(.has-portrait) .profile-details{display:contents}
+ .theme-ospuze .portrait-empty{grid-column:1;grid-row:1 / 4;align-self:center;margin:0 0 0 -8%}
+ .theme-ospuze .portrait-empty span{border-width:5px;outline-width:3px;font-size:clamp(34px,12cqi,48px)}
+ .theme-ospuze .profile-layout:not(.has-portrait) .profile-heading{grid-column:2;grid-row:1;margin:0}
+ .theme-ospuze .profile-layout:not(.has-portrait) .rank{grid-column:2;grid-row:2;margin:0;align-self:start}
+ .theme-ospuze .profile-layout:not(.has-portrait) .rs-metrics{grid-column:2;grid-row:3;margin:0}
  .theme-ospuze .sponsor-sign{width:74px;height:38px}
  .theme-ospuze .sponsor-caption strong{font-size:24px}
 }

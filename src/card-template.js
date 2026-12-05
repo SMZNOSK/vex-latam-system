@@ -44,6 +44,8 @@ function rsCharge(data) {
   const charge = Math.max(0, Math.min(100, Math.round(current / record * 100)));
   return `<div class="rs-charge" style="--charge:${charge}%"><div class="charge-meter"><div class="charge-fill"></div></div><div class="charge-label"><span>${charge === 100 ? 'EN TU RÉCORD' : `CARGA ${charge}%`}</span><span>RÉCORD <b>${fmt(record)}</b></span></div></div>`;
 }
+// Monograma para fichas sin retrato: dos primeros caracteres del Embark ID, sin la etiqueta #.
+const initials = id => [...String(id ?? '').split('#')[0]].filter(c => /[\p{L}\p{N}]/u.test(c)).slice(0, 2).join('').toUpperCase() || 'V';
 const stat = (label, value) => `<div class="stat"><span class="eyebrow">${escapeHTML(label)}</span><strong>${escapeHTML(value)}</strong></div>`;
 const cardURI = value => typeof value === 'string' && value.length <= 4 * 1024 * 1024 && /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : null;
 function roster(data) {
@@ -81,7 +83,7 @@ export function template(kind, data, width = 720, font = '') {
       <div class="loadout"><div class="class">${classIcon(data.playerClass)}<div><span class="eyebrow">CLASE</span><h3>${escapeHTML(data.playerClass)}</h3></div></div>
       <section><span class="eyebrow">ESPECIALIZACIONES</span>${illustratedSkills(data.specializationIds, 'Selección pendiente')}</section></div>`;
     const uri = cardURI(data.cardImageData);
-    body = `<div class="profile-layout${uri?' has-portrait':''}">${uri?`<aside class="portrait"><img src="${uri}" alt="Tarjeta del juego de ${escapeHTML(data.embarkId)}" loading="eager" decoding="sync"></aside>`:''}<div class="profile-details">${body}</div></div>`;
+    body = `<div class="profile-layout${uri?' has-portrait':''}">${uri?`<aside class="portrait"><img src="${uri}" alt="Tarjeta del juego de ${escapeHTML(data.embarkId)}" loading="eager" decoding="sync"></aside>`:`<aside class="portrait-empty" aria-hidden="true"><span>${escapeHTML(initials(data.embarkId))}</span></aside>`}<div class="profile-details">${body}</div></div>`;
   } else if (kind === 'team') {
     const f = data.filters, open = data.status === 'open' && data.expires > Date.now(), full = data.members.length >= f.teammates + 1;
     const hot = f.mode === 'HOT';
