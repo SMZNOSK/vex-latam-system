@@ -14,7 +14,7 @@ Servidor principal: **VΞX LΛTΛM SQUΛD** (`1316232884117311558`).
 
 ## Funciones
 
-- Perfil opcional, RS actual separado del récord, tarjetas adaptables y patrocinadores.
+- Perfil opcional, RS actual separado del récord, tarjetas adaptables y patrocinadores. Desde la v1.5, cada uno de los doce patrocinadores tiene una tarjeta de perfil propia, con su tipografía y versiones con y sin retrato.
 - Búsqueda de compañeros con filtros, detección en los chats configurados y voz temporal para los equipos.
 - Las búsquedas del formulario se comparten en Ranked, modos rápidos y Cobro, además del canal central: un solo equipo y cupos compartidos, copias persistentes, sin repetir la notificación al rol. Los cambios y el cierre se reflejan en todos los mensajes.
 - Feedback con anonimato opcional y tres envíos diarios por persona; reportes privados con selector de miembros.
