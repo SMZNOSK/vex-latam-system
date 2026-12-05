@@ -42,3 +42,16 @@ test('OSPUZE usa su ficha propia: Embark ID, rango y especializaciones destacado
   assert.ok(!hostile.includes('<img src=x')); assert.ok(hostile.includes('&lt;img'));
   assert.ok(!template('profile', { ...profile, sponsorId: 'volpe' }).includes('theme-ospuze op'));
 });
+
+test('cada patrocinador tiene ficha propia con su tipografía; el contenido se escapa', async () => {
+  const { sponsors } = await import('../src/sponsors.js');
+  const profile = { embarkId: '<b>x</b>#1234', rank: 'Oro 1', score: 29000, peakScore: 31000, playerClass: 'Ligero', specializationIds: ['true_sight', 'evasive_dash'] };
+  const families = new Set();
+  for (const s of sponsors) {
+    const html = template('profile', { ...profile, sponsorId: s.id });
+    assert.ok(html.includes(`theme-${s.id}`), s.id); assert.ok(html.includes('Impulso evasivo') && html.includes('Visión verdadera'), s.id);
+    assert.ok(html.includes('&lt;b&gt;x&lt;/b&gt;') && !html.includes('<b>x</b>'), s.id); assert.ok(html.includes('31,000'), s.id);
+    families.add(html.match(/--display:(\w+)/)?.[1] ?? 'Round');
+  }
+  assert.equal(families.size, sponsors.length);
+});

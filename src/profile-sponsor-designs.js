@@ -5,6 +5,7 @@ import { specializationGlyph } from './specialization-assets.js';
 import { finalsFontCSS } from './finals-fonts.js';
 import { getSponsor, sponsorLogo } from './sponsors.js';
 import { currentRS, recordRS } from './profile-rs.js';
+import { brandProfileDesigns } from './profile-brand-designs.js';
 
 // Fichas de perfil con diseño propio por patrocinador. Prioridad visual: Embark ID, rango y
 // especializaciones; el RS queda como dato secundario. Si un patrocinador no tiene diseño
@@ -131,6 +132,6 @@ ${portrait ? stats : ''}
 <div class="op-foot"><span>VEX LATAM SQUAD · OSPUZE</span><span>THE FINALS</span></div></main></html>`;
 }
 
-const designs = { ospuze };
+const designs = { ospuze, ...brandProfileDesigns };
 export const hasProfileDesign = id => Object.hasOwn(designs, id);
 export const sponsorProfileHTML = (data, width) => hasProfileDesign(data?.sponsorId) ? designs[data.sponsorId](data, width) : null;
