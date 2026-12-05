@@ -27,3 +27,16 @@ export function specializationIcon(id) {
   }
   return cache.get(id);
 }
+
+// Glifos blancos transparentes (thefinals.wiki, Icon_*.png) para diseños que muestran el ícono sin marco.
+const glyphs = new Map();
+export function specializationGlyph(id) {
+  if (!Object.hasOwn(specializationAssets, id)) return null;
+  if (!glyphs.has(id)) {
+    try {
+      const file = fileURLToPath(new URL(`../especializaciones/iconos/${id}.webp`, import.meta.url));
+      glyphs.set(id, `data:image/webp;base64,${readFileSync(file).toString('base64')}`);
+    } catch { glyphs.set(id, null); }
+  }
+  return glyphs.get(id);
+}

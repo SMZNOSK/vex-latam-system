@@ -10,7 +10,7 @@ import { clanHTML } from './clan-design.js';
 import { decisionHTML } from './clan-decision-design.js';
 import { currentRS, recordRS } from './profile-rs.js';
 import { profileCSS } from './profile-design.js';
-import { profileSponsorCSS } from './profile-sponsor-designs.js';
+import { sponsorProfileHTML } from './profile-sponsor-designs.js';
 import { privateMatchHTML } from './private-match-design.js';
 import { guestSearchHTML } from './guest-search-design.js';
 import { squadPanelHTML } from './squad-design.js';
@@ -37,15 +37,6 @@ function illustratedSkills(ids, fallback) {
     return `<span class="skill-frame" title="${escapeHTML(s.label)}">${uri ? `<img src="${uri}" alt="${escapeHTML(s.label)}" decoding="sync">` : `<span class="skill-fallback" role="img" aria-label="${escapeHTML(s.label)}">◎</span>`}</span>`;
   }).join('')}</div>` : `<div class="chips">${chip(fallback)}</div>`;
 }
-// Carga de RS: proporción del RS actual frente al récord. Cada tema decide si la muestra.
-function rsCharge(data) {
-  const current = currentRS(data), record = recordRS(data);
-  if (current === null || !record) return '';
-  const charge = Math.max(0, Math.min(100, Math.round(current / record * 100)));
-  return `<div class="rs-charge" style="--charge:${charge}%"><div class="charge-meter"><div class="charge-fill"></div></div><div class="charge-label"><span>${charge === 100 ? 'EN TU RÉCORD' : `CARGA ${charge}%`}</span><span>RÉCORD <b>${fmt(record)}</b></span></div></div>`;
-}
-// Monograma para fichas sin retrato: dos primeros caracteres del Embark ID, sin la etiqueta #.
-const initials = id => [...String(id ?? '').split('#')[0]].filter(c => /[\p{L}\p{N}]/u.test(c)).slice(0, 2).join('').toUpperCase() || 'V';
 const stat = (label, value) => `<div class="stat"><span class="eyebrow">${escapeHTML(label)}</span><strong>${escapeHTML(value)}</strong></div>`;
 const cardURI = value => typeof value === 'string' && value.length <= 4 * 1024 * 1024 && /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : null;
 function roster(data) {
@@ -71,19 +62,20 @@ export function template(kind, data, width = 720, font = '') {
   if (['welcome', 'farewell'].includes(kind)) return memberCardHTML(kind, data, width, font);
   if (kind === 'clan-decision') return decisionHTML(data, width);
   if (['clan-poster', 'clan-ranking', 'clan-admission'].includes(kind)) return clanHTML(kind, data, width);
+  if (kind === 'profile') { const own = sponsorProfileHTML(data, width); if (own) return own; } // Diseño propio del patrocinador.
   const sponsor = ['profile', 'team'].includes(kind) ? getSponsor(data.sponsorId) : null;
   let title, subtitle, body, category;
   if (kind === 'profile') {
     title = data.embarkId; subtitle = data.needsCompletion
       ? getSponsor(data.sponsorId) ? 'Completa tus especializaciones para encontrar equipo' : 'Elige tu patrocinador para completar el registro'
       : ''; category = 'PERFIL DE JUGADOR';
-    body = `<div class="profile-heading"><h1 class="fit-name">${escapeHTML(title)}</h1>${subtitle?`<p class="subtitle">${escapeHTML(subtitle)}</p>`:''}</div>
+    body = `<div class="profile-heading"><h1>${escapeHTML(title)}</h1>${subtitle?`<p class="subtitle">${escapeHTML(subtitle)}</p>`:''}</div>
       <div class="rank">${rankBadge(data.rank)}<h2>${escapeHTML(data.rank)}</h2></div>
-      <dl class="rs-metrics"><div><dt>RS ACTUAL</dt><dd>${fmt(currentRS(data))}</dd></div><div><dt>RÉCORD RS</dt><dd>${fmt(recordRS(data))}</dd></div></dl>${rsCharge(data)}
+      <dl class="rs-metrics"><div><dt>RS ACTUAL</dt><dd>${fmt(currentRS(data))}</dd></div><div><dt>RÉCORD RS</dt><dd>${fmt(recordRS(data))}</dd></div></dl>
       <div class="loadout"><div class="class">${classIcon(data.playerClass)}<div><span class="eyebrow">CLASE</span><h3>${escapeHTML(data.playerClass)}</h3></div></div>
       <section><span class="eyebrow">ESPECIALIZACIONES</span>${illustratedSkills(data.specializationIds, 'Selección pendiente')}</section></div>`;
     const uri = cardURI(data.cardImageData);
-    body = `<div class="profile-layout${uri?' has-portrait':''}">${uri?`<aside class="portrait"><img src="${uri}" alt="Tarjeta del juego de ${escapeHTML(data.embarkId)}" loading="eager" decoding="sync"></aside>`:`<aside class="portrait-empty" aria-hidden="true"><span>${escapeHTML(initials(data.embarkId))}</span></aside>`}<div class="profile-details">${body}</div></div>`;
+    body = `<div class="profile-layout${uri?' has-portrait':''}">${uri?`<aside class="portrait"><img src="${uri}" alt="Tarjeta del juego de ${escapeHTML(data.embarkId)}" loading="eager" decoding="sync"></aside>`:''}<div class="profile-details">${body}</div></div>`;
   } else if (kind === 'team') {
     const f = data.filters, open = data.status === 'open' && data.expires > Date.now(), full = data.members.length >= f.teammates + 1;
     const hot = f.mode === 'HOT';
@@ -139,7 +131,6 @@ export function template(kind, data, width = 720, font = '') {
     .finals-lockup{display:flex;align-items:center;gap:8px;flex:none;color:#fff}.finals-lockup .finals-logo{width:54px;height:54px;object-fit:contain}.finals-lockup>span{font:25px/.9 FinalsDisplay,Arial,sans-serif;letter-spacing:1px}.profile-card .finals-lockup .finals-logo{width:42px;height:42px}.profile-card .finals-lockup>span{font-size:23px}
     @media(max-width:500px){.finals-lockup .finals-logo,.profile-card .finals-lockup .finals-logo{width:33px;height:33px}.finals-lockup>span,.profile-card .finals-lockup>span{font-size:20px;letter-spacing:.3px}.finals-lockup{gap:5px}}
     ${kind==='profile'?profileCSS:''}
-    ${kind==='profile'?profileSponsorCSS(sponsor?.id):''}
     </style><main class="canvas${kind==='profile'?' profile-card':''}${kind === 'tournament-poster' ? ' poster-wide' : ''}${sponsor ? ` theme-${sponsor.id}` : ''}">${header()}${kind==='profile'?'':`${sponsorBanner(sponsor?.id)}<span class="eyebrow">${category}</span><h1>${escapeHTML(title)}</h1><p class="subtitle">${escapeHTML(subtitle)}</p>`}${body}${kind==='profile'?sponsorBanner(sponsor?.id,{compact:true}):''}<footer><span>VEX LATAM SQUAD${sponsor ? ` · ${sponsor.label}` : ''}</span><span>${kind === 'profile' ? 'THE FINALS' : 'COMUNIDAD · EQUIPO'}</span></footer></main></html>`;
 }
 

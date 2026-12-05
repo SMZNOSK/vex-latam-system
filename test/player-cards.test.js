@@ -196,10 +196,10 @@ test('fichas usan imagen completa o Embark ID; no insertan nombres de Discord ni
     const html = template('team', team);
     assert.ok(html.includes('data:image/png;base64,')); assert.ok(html.includes('Otro#9876'));
     assert.ok(!html.includes('DiscordName')); assert.ok(!html.includes('<span class="number">01'));
-    assert.ok(html.includes('object-fit:contain')); assert.ok(template('profile', { ...p, cardImageData: uri }).includes('class="portrait"'));
+    assert.ok(html.includes('object-fit:contain')); assert.match(template('profile', { ...p, cardImageData: uri }), /class="(portrait|op-can)"/);
     const noPhoto = template('team', { ...team, membersDisplay: team.membersDisplay.map(m => ({ ...m, cardImageData: null })) });
     assert.ok(noPhoto.includes('Jugador#1234')); assert.ok(!noPhoto.includes('class="tile-media"'));
-    assert.ok(!template('profile', { ...p, cardImageData: 'https://evil.test/x.png' }).includes('class="portrait"'));
+    assert.doesNotMatch(template('profile', { ...p, cardImageData: 'https://evil.test/x.png' }), /class="(portrait|op-can)"/);
     assert.ok(JSON.stringify(searchPayload(team)).includes('Jugador#1234'));
   } finally { tmp.cleanup(); }
 });

@@ -23,7 +23,6 @@ export const profileCSS=`
 .profile-card .rs-metrics>div+div{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:0}
 .profile-card .rs-metrics>div+div dt{font-size:10px;letter-spacing:1.2px}
 .profile-card .rs-metrics>div+div dd{font-size:25px;line-height:1;letter-spacing:0;margin:0;color:#c0c7d2}
-.profile-card .rs-charge{display:none}.profile-card .portrait-empty{display:none}
 .profile-card .loadout{display:grid;grid-template-columns:minmax(85px,.8fr) minmax(0,1.4fr);gap:14px;margin-top:auto;padding-top:14px;border-top:1px solid #ffffff26;min-width:0}
 .profile-card .class{display:flex;align-items:flex-start;gap:8px;margin:0;padding:0;background:transparent;border-radius:0;min-width:0}
 .profile-card .class>div{min-width:0}.profile-card .class-icon{width:27px;height:29px;flex:none;font-size:22px;border-radius:0;background:var(--accent,#ed243b);margin-top:1px}
