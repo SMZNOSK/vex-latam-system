@@ -28,3 +28,14 @@ test('Chill no muestra extremos RS; nombres y referencias se escapan también en
   assert.ok(!html.includes('<script>')); assert.ok(!html.includes('<img src=https'));
   assert.ok(html.includes('Lugar disponible'));
 });
+
+test('OSPUZE tiene ficha de perfil propia con carga RS; los demás patrocinadores conservan el diseño base', () => {
+  const profile = { embarkId: 'Jugador#1234', rank: 'Platino 3', score: 34120, peakScore: 38900, playerClass: 'Mediano', specializationIds: [] };
+  const ospuze = template('profile', { ...profile, sponsorId: 'ospuze' });
+  assert.ok(ospuze.includes('.profile-card.theme-ospuze')); assert.ok(ospuze.includes('--charge:88%'));
+  assert.ok(ospuze.includes('CARGA 88%')); assert.ok(ospuze.includes('38,900'));
+  assert.ok(template('profile', { ...profile, sponsorId: 'ospuze', peakScore: 34120 }).includes('EN TU RÉCORD'));
+  assert.ok(!template('profile', { ...profile, sponsorId: 'ospuze', score: null }).includes('class="rs-charge"'));
+  const volpe = template('profile', { ...profile, sponsorId: 'volpe' });
+  assert.ok(!volpe.includes('.profile-card.theme-ospuze')); assert.ok(volpe.includes('.profile-card .rs-charge{display:none}'));
+});
